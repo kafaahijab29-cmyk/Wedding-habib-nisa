@@ -1,87 +1,50 @@
-# Wedding Disposable Camera — Phase 1
+<div align="center">
+  <a href="https://nextjs.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png">
+      <img alt="Next.js logo" src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_light_background.png" height="128">
+    </picture>
+  </a>
+  <h1>Next.js</h1>
 
-Starter project for the Nisa & Habib wedding guest-camera application.
+<a href="https://vercel.com"><img alt="Vercel logo" src="https://img.shields.io/badge/MADE%20BY%20Vercel-000000.svg?style=for-the-badge&logo=Vercel&labelColor=000"></a>
+<a href="https://www.npmjs.com/package/next"><img alt="NPM version" src="https://img.shields.io/npm/v/next.svg?style=for-the-badge&labelColor=000000"></a>
+<a href="https://github.com/vercel/next.js/blob/canary/license.md"><img alt="License" src="https://img.shields.io/npm/l/next.svg?style=for-the-badge&labelColor=000000"></a>
+<a href="https://github.com/vercel/next.js/discussions"><img alt="Join the community on GitHub" src="https://img.shields.io/badge/Join%20the%20community-blueviolet.svg?style=for-the-badge&logo=Next.js&labelColor=000000&logoWidth=20"></a>
 
-## Included in Phase 1
+</div>
 
-- Next.js App Router + TypeScript + Tailwind CSS.
-- Premium responsive wedding event landing page.
-- Supabase event lookup.
-- One shared QR code per event.
-- Copy event URL and download QR as SVG.
-- Initial database schema and example event seed.
-- Placeholder routes for camera and gallery (these are intentionally not functional yet; they are Phase 2 and Phase 3).
+## Getting Started
 
-## Requirements
+Used by some of the world's largest companies, Next.js enables you to create full-stack web applications by extending the latest React features, and integrating powerful Rust-based JavaScript tooling for the fastest builds.
 
-- Node.js 20.9 or newer.
-- A Supabase project.
-- npm.
+- Visit our [Learn Next.js](https://nextjs.org/learn) course to get started with Next.js.
+- Visit the [Next.js Showcase](https://nextjs.org/showcase) to see more sites built with Next.js.
 
-## 1. Install dependencies
+## Documentation
 
-```bash
-npm install
-```
+Visit [https://nextjs.org/docs](https://nextjs.org/docs) to view the full documentation.
 
-## 2. Configure Supabase
+## Community
 
-Create a project at https://supabase.com.
+The Next.js community can be found on [GitHub Discussions](https://github.com/vercel/next.js/discussions) where you can ask questions, voice ideas, and share your projects with other people.
 
-In Supabase, open **SQL Editor**, create a new query, paste the contents of:
+To chat with other community members you can join the Next.js [Discord](https://nextjs.org/discord) server.
 
-`supabase/migrations/001_initial_schema.sql`
+Do note that our [Code of Conduct](https://github.com/vercel/next.js/blob/canary/CODE_OF_CONDUCT.md) applies to all Next.js community channels. Users are **highly encouraged** to read and adhere to it to avoid repercussions.
 
-Then run it.
+## Contributing
 
-This creates the `events`, `guest_sessions`, and `photos` tables and inserts the sample event:
+Contributions to Next.js are welcome and highly appreciated. However, before you jump right into it, we would like you to review our [Contribution Guidelines](/contributing.md) to make sure you have a smooth experience contributing to Next.js.
 
-- Slug: `nisa-habib`
-- Couple: Nisa & Habib
-- Date: 25 December 2026
-- Limit: 24 photos per guest session
+### Good First Issues:
 
-## 3. Configure environment variables
+We have a list of **[good first issues](https://github.com/vercel/next.js/labels/%22good%20first%20issue%22)** that contain bugs that have a relatively limited scope. This is a great place for newcomers and beginners alike to get started, gain experience, and get familiar with our contribution process.
 
-Copy `.env.example` to `.env.local`.
+---
 
-Fill in the values from **Supabase → Project Settings → API**:
+## Security
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-NEXT_PUBLIC_DEFAULT_EVENT_SLUG=nisa-habib
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+If you believe you have found a security vulnerability in Next.js, we encourage you to **_responsibly disclose this and NOT open a public issue_**. We will investigate all legitimate reports.
 
-Only the Supabase anon/publishable key belongs in this public environment. Never put the Supabase service-role key in a `NEXT_PUBLIC_` variable or browser code.
-
-## 4. Run locally
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000/event/nisa-habib.
-
-The root URL http://localhost:3000 redirects to the configured default event.
-
-## 5. QR code
-
-The event landing page generates one QR code for the event URL. The same QR code can be printed for all guests. QR code is downloadable as SVG.
-
-For a printed QR code after deployment, set `NEXT_PUBLIC_SITE_URL` to the public production URL before building/deploying.
-
-## 6. Deploy to Vercel
-
-1. Push the project to a GitHub repository.
-2. Import the repository in https://vercel.com.
-3. Add the same environment variables in Vercel Project Settings → Environment Variables.
-4. Set `NEXT_PUBLIC_SITE_URL` to the deployed URL.
-5. Deploy.
-
-## Important implementation boundary
-
-Phase 1 delivers the landing page, event lookup, and shared QR generation. The camera route and gallery route are placeholders. Do not use this version at a live event yet.
-
-Phase 2 must implement persistent per-browser guest sessions, camera capture, server-validated 24-photo quotas, and secure uploads. Phase 3 must implement the shared gallery and authenticated admin dashboard. Public users must not receive direct write access to guest session or photo tables.
+Our preference is that you make use of GitHub's private vulnerability reporting feature to disclose potential security vulnerabilities in our Open Source Software. To do this, please visit [https://github.com/vercel/next.js/security](https://github.com/vercel/next.js/security) and click the "Report a vulnerability" button.
